@@ -1,0 +1,98 @@
+[
+  {
+    "moteur": "transformer",
+    "modele": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "seuil_confiance": 0.45,
+    "nb_cas_avec_solution": 42,
+    "nb_cas_sans_solution": 16,
+    "classification_exactitude": 0.952,
+    "classification_f1_macro": 0.952,
+    "recherche_hit_at_1": 0.952,
+    "recherche_hit_at_3": 0.952,
+    "recherche_mrr": 0.952,
+    "taux_couverture": 0.952,
+    "taux_repli_correct": 1.0,
+    "latence_moyenne_ms": 21.9,
+    "latence_p95_ms": 27.9,
+    "erreurs": [
+      {
+        "texte": "Le copieur signale un bourrage dans le bac 2",
+        "attendu": "impression/KB-008",
+        "obtenu": "materiel/repli",
+        "confiance": 0.369
+      },
+      {
+        "texte": "Excel se bloque et plante régulièrement",
+        "attendu": "logiciel/KB-019",
+        "obtenu": "logiciel/repli",
+        "confiance": 0.41
+      },
+      {
+        "texte": "Mon ordinateur portable est branché mais la batterie reste à 5 %",
+        "attendu": "materiel/KB-026",
+        "obtenu": "systeme/KB-026",
+        "confiance": 0.813
+      }
+    ]
+  },
+  {
+    "moteur": "tfidf",
+    "modele": "tfidf-mots-caracteres",
+    "seuil_confiance": 0.45,
+    "nb_cas_avec_solution": 42,
+    "nb_cas_sans_solution": 16,
+    "classification_exactitude": 0.881,
+    "classification_f1_macro": 0.924,
+    "recherche_hit_at_1": 0.881,
+    "recherche_hit_at_3": 0.881,
+    "recherche_mrr": 0.881,
+    "taux_couverture": 0.905,
+    "taux_repli_correct": 0.875,
+    "latence_moyenne_ms": 2.4,
+    "latence_p95_ms": 3.1,
+    "erreurs": [
+      {
+        "texte": "L'ordinateur ne trouve plus l'imprimante",
+        "attendu": "impression/KB-006",
+        "obtenu": "materiel/KB-025,KB-008,KB-014",
+        "confiance": 0.649
+      },
+      {
+        "texte": "Il ne reste presque plus de place sur mon disque",
+        "attendu": "systeme/KB-017",
+        "obtenu": "indeterminee/repli",
+        "confiance": 0.392
+      },
+      {
+        "texte": "Excel se bloque et plante régulièrement",
+        "attendu": "logiciel/KB-019",
+        "obtenu": "indeterminee/repli",
+        "confiance": 0.365
+      },
+      {
+        "texte": "Je n'entends rien dans mes écouteurs",
+        "attendu": "materiel/KB-025",
+        "obtenu": "indeterminee/repli",
+        "confiance": 0.24
+      },
+      {
+        "texte": "Un faux message de ma banque me demande de confirmer mes codes",
+        "attendu": "acces/KB-028",
+        "obtenu": "indeterminee/repli",
+        "confiance": 0.269
+      },
+      {
+        "texte": "Quelle est la recette de la tarte aux pommes ?",
+        "attendu": "repli",
+        "obtenu": "KB-012",
+        "confiance": 0.486
+      },
+      {
+        "texte": "Le badge d'entrée du parking ne fonctionne plus",
+        "attendu": "repli",
+        "obtenu": "KB-024",
+        "confiance": 0.64
+      }
+    ]
+  }
+]

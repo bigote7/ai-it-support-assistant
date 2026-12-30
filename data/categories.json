@@ -1,0 +1,9 @@
+[
+  {"code": "reseau", "libelle": "Réseau et connexion", "description": "Wi-Fi, Internet, VPN, accès réseau et dossiers partagés", "priorite_defaut": "haute"},
+  {"code": "impression", "libelle": "Impression", "description": "Imprimantes, scanners et files d'impression", "priorite_defaut": "basse"},
+  {"code": "messagerie", "libelle": "Messagerie", "description": "Courrier électronique, Outlook, boîte mail et calendrier", "priorite_defaut": "moyenne"},
+  {"code": "systeme", "libelle": "Système d'exploitation", "description": "Démarrage, lenteurs, mises à jour, écran bleu, stockage", "priorite_defaut": "moyenne"},
+  {"code": "logiciel", "libelle": "Logiciels", "description": "Applications bureautiques, navigateur, visioconférence, licences", "priorite_defaut": "moyenne"},
+  {"code": "materiel", "libelle": "Matériel et périphériques", "description": "Écran, clavier, souris, son, batterie, alimentation", "priorite_defaut": "moyenne"},
+  {"code": "acces", "libelle": "Comptes et sécurité", "description": "Compte verrouillé, authentification multifacteur, hameçonnage, virus", "priorite_defaut": "haute"}
+]

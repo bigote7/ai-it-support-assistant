@@ -1,0 +1,1 @@
+{"name":"assistit-ui","private":true,"scripts":{"build:css":"tailwindcss -i ./styles/tailwind.css -o ./app/static/tailwind.css --minify","watch:css":"tailwindcss -i ./styles/tailwind.css -o ./app/static/tailwind.css --watch"},"devDependencies":{"@tailwindcss/cli":"^4.3.5","tailwindcss":"^4.3.5"}}

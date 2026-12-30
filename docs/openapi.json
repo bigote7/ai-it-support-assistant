@@ -1,0 +1,1999 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Assistant de diagnostic informatique",
+    "description": "\nAPI de l'assistant intelligent de diagnostic informatique.\n\n**Authentification** : `POST /api/v1/auth/invite` délivre un jeton utilisateur anonyme (sans mot de passe).\n`POST /api/v1/auth/connexion` authentifie un technicien ou un administrateur.\nCollez ensuite le jeton dans le bouton **Authorize**.\n\nChaque réponse porte un en-tête `X-Request-ID` permettant de retrouver l'appel dans le journal.\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/sante": {
+      "get": {
+        "tags": [
+          "Supervision"
+        ],
+        "summary": "État du service",
+        "operationId": "sante_api_v1_sante_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/invite": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Ouvrir une session utilisateur anonyme",
+        "operationId": "invite_api_v1_auth_invite_post",
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/connexion": {
+      "post": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Connexion technicien ou administrateur",
+        "operationId": "connexion_api_v1_auth_connexion_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnexionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/moi": {
+      "get": {
+        "tags": [
+          "Authentification"
+        ],
+        "summary": "Profil de la session courante",
+        "operationId": "moi_api_v1_auth_moi_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/incidents": {
+      "post": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Créer un incident et le catégoriser",
+        "operationId": "creer_incident_api_v1_incidents_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IncidentIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Lister les incidents visibles",
+        "operationId": "lister_incidents_api_v1_incidents_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limite"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{id}": {
+      "get": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Consulter un incident",
+        "operationId": "lire_incident_api_v1_incidents__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/incidents/{id}/escalader": {
+      "post": {
+        "tags": [
+          "Incidents"
+        ],
+        "summary": "Transférer au support humain",
+        "operationId": "escalader_api_v1_incidents__id__escalader_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/EscaladeIn"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "D"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assistance/rechercher": {
+      "post": {
+        "tags": [
+          "Assistance"
+        ],
+        "summary": "Rechercher des solutions adaptées",
+        "description": "Avec `incident_id`, une confiance insuffisante crée automatiquement un ticket. Avec `texte`, la recherche est libre et n'enregistre rien.",
+        "operationId": "rechercher_api_v1_assistance_rechercher_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RechercheIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/assistance/feedback": {
+      "post": {
+        "tags": [
+          "Assistance"
+        ],
+        "summary": "Enregistrer le résultat de l'assistance",
+        "description": "Si la dernière suggestion échoue, un ticket est créé automatiquement.",
+        "operationId": "feedback_api_v1_assistance_feedback_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/tickets": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Lister les tickets (les siens, ou tous pour le support)",
+        "operationId": "lister_tickets_api_v1_tickets_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "statut",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "ouvert",
+                    "en_cours",
+                    "resolu"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Statut"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tickets/{id}": {
+      "get": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Détail d'un ticket",
+        "operationId": "lire_ticket_api_v1_tickets__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Tickets"
+        ],
+        "summary": "Traiter un ticket",
+        "operationId": "modifier_ticket_api_v1_tickets__id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TicketMaj"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/connaissances": {
+      "get": {
+        "tags": [
+          "Connaissances"
+        ],
+        "summary": "Lister les articles autorisés",
+        "operationId": "lister_articles_api_v1_connaissances_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "categorie",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Categorie"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "inclure_inactifs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Inclure Inactifs"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Connaissances"
+        ],
+        "summary": "Ajouter un article (technicien, administrateur)",
+        "operationId": "creer_article_api_v1_connaissances_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/connaissances/{id}": {
+      "get": {
+        "tags": [
+          "Connaissances"
+        ],
+        "summary": "Consulter un article",
+        "operationId": "lire_article_api_v1_connaissances__id__get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Connaissances"
+        ],
+        "summary": "Modifier un article",
+        "description": "Le champ `actif` est réservé aux administrateurs. Une modification de contenu solde les signalements d'obsolescence.",
+        "operationId": "modifier_article_api_v1_connaissances__id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleMaj"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Connaissances"
+        ],
+        "summary": "Désactiver un article (administrateur)",
+        "operationId": "desactiver_article_api_v1_connaissances__id__delete",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/statistiques": {
+      "get": {
+        "tags": [
+          "Statistiques"
+        ],
+        "summary": "Indicateurs d'activité et de résolution",
+        "operationId": "statistiques_api_v1_statistiques_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/statistiques/recurrences": {
+      "get": {
+        "tags": [
+          "Statistiques"
+        ],
+        "summary": "Détecter les problèmes récurrents dans l'historique des tickets",
+        "operationId": "recurrences_api_v1_statistiques_recurrences_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "jours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 365,
+              "minimum": 1,
+              "default": 30,
+              "title": "Jours"
+            }
+          },
+          {
+            "name": "minimum",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 2,
+              "default": 3,
+              "title": "Minimum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories": {
+      "get": {
+        "tags": [
+          "Catégories"
+        ],
+        "summary": "Lister les catégories",
+        "operationId": "lister_categories_api_v1_categories_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "inclure_inactives",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Inclure Inactives"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Catégories"
+        ],
+        "summary": "Créer une catégorie (administrateur)",
+        "operationId": "creer_categorie_api_v1_categories_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategorieIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/categories/{code}": {
+      "patch": {
+        "tags": [
+          "Catégories"
+        ],
+        "summary": "Modifier ou désactiver une catégorie (administrateur)",
+        "operationId": "modifier_categorie_api_v1_categories__code__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategorieMaj"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/comptes": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Lister les comptes",
+        "operationId": "lister_comptes_api_v1_comptes_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Créer un compte",
+        "operationId": "creer_compte_api_v1_comptes_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompteIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/comptes/{id}": {
+      "patch": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Modifier ou désactiver un compte",
+        "operationId": "modifier_compte_api_v1_comptes__id__patch",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompteMaj"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/journal": {
+      "get": {
+        "tags": [
+          "Administration"
+        ],
+        "summary": "Journal des appels à l'API",
+        "operationId": "journal_api_v1_journal_get",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "limite",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limite"
+            }
+          },
+          {
+            "name": "requete_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Requete Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ArticleIn": {
+        "properties": {
+          "titre": {
+            "type": "string",
+            "maxLength": 150,
+            "minLength": 5,
+            "title": "Titre"
+          },
+          "categorie": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,29}$",
+            "title": "Categorie"
+          },
+          "resume": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 10,
+            "title": "Resume"
+          },
+          "mots_cles": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0,
+            "title": "Mots Cles",
+            "default": ""
+          },
+          "etapes": {
+            "items": {
+              "type": "string",
+              "maxLength": 500,
+              "minLength": 3
+            },
+            "type": "array",
+            "maxItems": 15,
+            "minItems": 1,
+            "title": "Etapes"
+          },
+          "equipements": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "ordinateur",
+                "imprimante",
+                "smartphone",
+                "peripherique",
+                "autre"
+              ]
+            },
+            "type": "array",
+            "title": "Equipements",
+            "default": []
+          },
+          "systemes": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "windows",
+                "macos",
+                "linux",
+                "android",
+                "ios",
+                "autre"
+              ]
+            },
+            "type": "array",
+            "title": "Systemes",
+            "default": []
+          },
+          "visibilite": {
+            "type": "string",
+            "enum": [
+              "public",
+              "interne"
+            ],
+            "title": "Visibilite",
+            "default": "public"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "titre",
+          "categorie",
+          "resume",
+          "etapes"
+        ],
+        "title": "ArticleIn"
+      },
+      "ArticleMaj": {
+        "properties": {
+          "titre": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 150,
+                "minLength": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Titre"
+          },
+          "categorie": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{1,29}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Categorie"
+          },
+          "resume": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000,
+                "minLength": 10
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resume"
+          },
+          "mots_cles": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500,
+                "minLength": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mots Cles"
+          },
+          "etapes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "maxLength": 500,
+                  "minLength": 3
+                },
+                "type": "array",
+                "maxItems": 15,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Etapes"
+          },
+          "equipements": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "ordinateur",
+                    "imprimante",
+                    "smartphone",
+                    "peripherique",
+                    "autre"
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Equipements"
+          },
+          "systemes": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "windows",
+                    "macos",
+                    "linux",
+                    "android",
+                    "ios",
+                    "autre"
+                  ]
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systemes"
+          },
+          "visibilite": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "public",
+                  "interne"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visibilite"
+          },
+          "actif": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actif"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "ArticleMaj"
+      },
+      "CategorieIn": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{1,29}$",
+            "title": "Code"
+          },
+          "libelle": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Libelle"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 0,
+            "title": "Description",
+            "default": ""
+          },
+          "priorite_defaut": {
+            "type": "string",
+            "enum": [
+              "basse",
+              "moyenne",
+              "haute",
+              "critique"
+            ],
+            "title": "Priorite Defaut",
+            "default": "moyenne"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "libelle"
+        ],
+        "title": "CategorieIn"
+      },
+      "CategorieMaj": {
+        "properties": {
+          "libelle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Libelle"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 300,
+                "minLength": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "priorite_defaut": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "basse",
+                  "moyenne",
+                  "haute",
+                  "critique"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priorite Defaut"
+          },
+          "actif": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actif"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CategorieMaj"
+      },
+      "CompteIn": {
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9._-]{3,50}$",
+            "title": "Identifiant"
+          },
+          "nom": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Nom"
+          },
+          "mot_de_passe": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Mot De Passe"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "technicien",
+              "administrateur"
+            ],
+            "title": "Role",
+            "default": "technicien"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifiant",
+          "nom",
+          "mot_de_passe"
+        ],
+        "title": "CompteIn"
+      },
+      "CompteMaj": {
+        "properties": {
+          "nom": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 2
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Nom"
+          },
+          "mot_de_passe": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128,
+                "minLength": 8
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mot De Passe"
+          },
+          "role": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "technicien",
+                  "administrateur"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role"
+          },
+          "actif": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Actif"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "CompteMaj"
+      },
+      "ConnexionIn": {
+        "properties": {
+          "identifiant": {
+            "type": "string",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Identifiant"
+          },
+          "mot_de_passe": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Mot De Passe"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "identifiant",
+          "mot_de_passe"
+        ],
+        "title": "ConnexionIn"
+      },
+      "EscaladeIn": {
+        "properties": {
+          "commentaire": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0,
+            "title": "Commentaire",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "EscaladeIn"
+      },
+      "FeedbackIn": {
+        "properties": {
+          "incident_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Incident Id"
+          },
+          "article_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Article Id"
+          },
+          "resolu": {
+            "type": "boolean",
+            "title": "Resolu"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 5.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note",
+            "description": "Utilité de 1 à 5"
+          },
+          "obsolete": {
+            "type": "boolean",
+            "title": "Obsolete",
+            "default": false
+          },
+          "commentaire": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 0,
+            "title": "Commentaire",
+            "default": ""
+          },
+          "etapes_suivies": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 50.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Etapes Suivies"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "incident_id",
+          "article_id",
+          "resolu"
+        ],
+        "title": "FeedbackIn"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IncidentIn": {
+        "properties": {
+          "equipement": {
+            "type": "string",
+            "enum": [
+              "ordinateur",
+              "imprimante",
+              "smartphone",
+              "peripherique",
+              "autre"
+            ],
+            "title": "Equipement",
+            "examples": [
+              "ordinateur"
+            ]
+          },
+          "systeme": {
+            "type": "string",
+            "enum": [
+              "windows",
+              "macos",
+              "linux",
+              "android",
+              "ios",
+              "autre"
+            ],
+            "title": "Systeme",
+            "description": "« autre » : système inconnu",
+            "default": "autre",
+            "examples": [
+              "windows"
+            ]
+          },
+          "message_erreur": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 0,
+            "title": "Message Erreur",
+            "default": ""
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 5,
+            "title": "Description",
+            "examples": [
+              "Impossible de me connecter au Wi-Fi du bureau"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "equipement",
+          "description"
+        ],
+        "title": "IncidentIn"
+      },
+      "RechercheIn": {
+        "properties": {
+          "incident_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Incident Id",
+            "description": "Incident à traiter"
+          },
+          "texte": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Texte",
+            "description": "Recherche libre, sans incident"
+          },
+          "equipement": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ordinateur",
+                  "imprimante",
+                  "smartphone",
+                  "peripherique",
+                  "autre"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Equipement"
+          },
+          "systeme": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "windows",
+                  "macos",
+                  "linux",
+                  "android",
+                  "ios",
+                  "autre"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Systeme"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RechercheIn"
+      },
+      "TicketMaj": {
+        "properties": {
+          "statut": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ouvert",
+                  "en_cours",
+                  "resolu"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Statut"
+          },
+          "priorite": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "basse",
+                  "moyenne",
+                  "haute",
+                  "critique"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Priorite"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolution"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TicketMaj"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}
